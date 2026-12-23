@@ -6,13 +6,25 @@ import { useV2ContentPosts } from "@/lib/client/hooks";
 import { formatContentDate } from "@/lib/client/utils/v2-content";
 
 export function NewsSection() {
-  const { data, isLoading, isError } = useV2ContentPosts({
+  const newsQuery = useV2ContentPosts({
     limit: 3,
     featured_on_home: true,
     post_type: "NEWS",
     sort: "SORT_ORDER",
   });
-  const posts = data?.data || [];
+  const noticeQuery = useV2ContentPosts({
+    limit: 3,
+    featured_on_home: true,
+    post_type: "NOTICE",
+    sort: "LATEST",
+  });
+  const isLoading = newsQuery.isLoading || noticeQuery.isLoading;
+  const isError = newsQuery.isError || noticeQuery.isError;
+  // 공지를 먼저, 그다음 뉴스. 메인에는 3개까지만
+  const posts = [
+    ...(noticeQuery.data?.data || []),
+    ...(newsQuery.data?.data || []),
+  ].slice(0, 3);
 
   return (
     <section id="news" className="py-12 md:py-20 px-4 bg-[#f9f9ed]">
@@ -79,6 +91,12 @@ export function NewsSection() {
                   {/* 텍스트 콘텐츠 */}
                   <div className="flex-1 md:pr-16">
                     <p className="mb-2 text-xs font-semibold text-[#4a88b9]">
+                      {post.post_type === "NOTICE" ? (
+                        <>
+                          <span className="text-red-600">공지</span>
+                          <span className="mx-2">·</span>
+                        </>
+                      ) : null}
                       {formatContentDate(post.published_at)}
                     </p>
                     <h3 className="text-lg md:text-2xl font-bold text-[#1a1a2e] mb-2 md:mb-3 group-hover:text-[#66B5F3] transition-colors">
