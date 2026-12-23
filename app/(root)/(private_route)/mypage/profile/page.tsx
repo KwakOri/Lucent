@@ -19,6 +19,7 @@ import { NameInput, PhoneInput, AddressInput } from "@/components/form";
 import { useProfile, useUpdateProfile } from "@/lib/client/hooks";
 import { useToast } from "@/src/components/toast";
 import { WithdrawAccountSection } from "./WithdrawAccountSection";
+import { isPrivacyPolicy20261230InEffect } from "@/constants";
 
 export default function ProfileEditPage() {
   const router = useRouter();
@@ -256,7 +257,8 @@ export default function ProfileEditPage() {
           </div>
         </form>
 
-        <WithdrawAccountSection />
+        {/* 회원 탈퇴는 2026-12-30 처리방침 시행일부터 연다 */}
+        {isPrivacyPolicy20261230InEffect() && <WithdrawAccountSection />}
       </div>
     </div>
   );
