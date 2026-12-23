@@ -66,7 +66,11 @@ export function WithdrawAccountSection() {
             <li>
               주문·결제 기록은 전자상거래법에 따라 5년간 보관한 뒤 파기합니다.
             </li>
-            <li>결제 후 배송이 끝나지 않은 주문이 있으면 탈퇴할 수 없습니다.</li>
+            <li>
+              입금 대기 중이거나 결제 후 배송이 끝나지 않은 주문이 있으면
+              탈퇴할 수 없습니다. 상품을 받으신 뒤(또는 주문 취소 후) 탈퇴해
+              주세요.
+            </li>
           </ul>
 
           <label className="flex items-start gap-2 text-sm text-text-primary cursor-pointer">
