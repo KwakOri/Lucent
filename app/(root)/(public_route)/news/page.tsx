@@ -11,12 +11,26 @@ import {
 } from "@/lib/client/utils/v2-content";
 
 export default function NewsPage() {
-  const { data, isLoading, isError } = useV2ContentPosts({
+  const newsQuery = useV2ContentPosts({
     limit: 24,
     post_type: "NEWS",
     sort: "LATEST",
   });
-  const posts = data?.data || [];
+  const noticeQuery = useV2ContentPosts({
+    limit: 24,
+    post_type: "NOTICE",
+    sort: "LATEST",
+  });
+  const isLoading = newsQuery.isLoading || noticeQuery.isLoading;
+  const isError = newsQuery.isError || noticeQuery.isError;
+  const posts = [
+    ...(newsQuery.data?.data || []),
+    ...(noticeQuery.data?.data || []),
+  ].sort(
+    (a, b) =>
+      new Date(b.published_at || 0).getTime() -
+      new Date(a.published_at || 0).getTime(),
+  );
 
   return (
     <main className="min-h-screen bg-[#f9f9ed] px-4 py-16">
@@ -75,7 +89,13 @@ export default function NewsPage() {
                 </div>
                 <div className="p-6">
                   <div className="flex items-center gap-2 text-xs font-semibold text-[#4a88b9]">
-                    <span>{CONTENT_POST_TYPE_LABELS[post.post_type]}</span>
+                    <span
+                      className={
+                        post.post_type === "NOTICE" ? "text-red-600" : undefined
+                      }
+                    >
+                      {CONTENT_POST_TYPE_LABELS[post.post_type]}
+                    </span>
                     <span>·</span>
                     <span>{formatContentDate(post.published_at)}</span>
                   </div>
