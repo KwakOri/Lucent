@@ -21,3 +21,16 @@ export {
   PRODUCT_TYPE_LABELS,
   normalizeItemStatus,
 } from './order-status';
+
+/**
+ * 2026-12-30 개인정보처리방침 시행 시각 (KST 0시)
+ * - 이 시각부터 새 처리방침이 기본으로 보이고 회원 탈퇴 기능이 열린다.
+ * - 처리방침 변경은 시행 7일 전 공지(제9조)라서 공지일(12/23) + 7일로 정함.
+ */
+export const PRIVACY_POLICY_20261230_EFFECTIVE_AT = new Date(
+  '2026-12-30T00:00:00+09:00',
+);
+
+export function isPrivacyPolicy20261230InEffect(now: Date = new Date()) {
+  return now.getTime() >= PRIVACY_POLICY_20261230_EFFECTIVE_AT.getTime();
+}
