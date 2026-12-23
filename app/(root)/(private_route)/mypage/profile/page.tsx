@@ -18,6 +18,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { NameInput, PhoneInput, AddressInput } from "@/components/form";
 import { useProfile, useUpdateProfile } from "@/lib/client/hooks";
 import { useToast } from "@/src/components/toast";
+import { WithdrawAccountSection } from "./WithdrawAccountSection";
 
 export default function ProfileEditPage() {
   const router = useRouter();
@@ -254,6 +255,8 @@ export default function ProfileEditPage() {
             </Button>
           </div>
         </form>
+
+        <WithdrawAccountSection />
       </div>
     </div>
   );

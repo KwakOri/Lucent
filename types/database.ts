@@ -543,7 +543,7 @@ export type Database = {
           status: Database["public"]["Enums"]["order_status"]
           total_price: number
           updated_at: string
-          user_id: string
+          user_id: string | null
         }
         Insert: {
           admin_memo?: string | null
@@ -561,7 +561,7 @@ export type Database = {
           status?: Database["public"]["Enums"]["order_status"]
           total_price: number
           updated_at?: string
-          user_id: string
+          user_id?: string | null
         }
         Update: {
           admin_memo?: string | null
@@ -1737,7 +1737,7 @@ export type Database = {
           source_type: string | null
           status: Database["public"]["Enums"]["v2_coupon_redemption_status_enum"]
           updated_at: string
-          user_id: string
+          user_id: string | null
         }
         Insert: {
           applied_at?: string | null
@@ -1756,7 +1756,7 @@ export type Database = {
           source_type?: string | null
           status?: Database["public"]["Enums"]["v2_coupon_redemption_status_enum"]
           updated_at?: string
-          user_id: string
+          user_id?: string | null
         }
         Update: {
           applied_at?: string | null

@@ -13,6 +13,7 @@ export {
   useLogin,
   useSignup,
   useLogout,
+  useWithdrawAccount,
   useSendVerification,
   useVerifyCode,
   useSignupWithToken,

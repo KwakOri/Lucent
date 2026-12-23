@@ -489,7 +489,7 @@ export class LogService {
    */
   static async logOrderStatusChanged(
     orderId: string,
-    userId: string,
+    userId: string | null,
     adminId: string | null,
     statusBefore: string,
     statusAfter: string
