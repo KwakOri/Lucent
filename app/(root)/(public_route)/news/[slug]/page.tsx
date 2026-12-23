@@ -60,7 +60,13 @@ export default function NewsDetailPage() {
 
         <header className="mt-8">
           <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#4a88b9]">
-            <span>{CONTENT_POST_TYPE_LABELS[post.post_type]}</span>
+            <span
+              className={
+                post.post_type === "NOTICE" ? "text-red-600" : undefined
+              }
+            >
+              {CONTENT_POST_TYPE_LABELS[post.post_type]}
+            </span>
             <span>·</span>
             <time>{formatContentDate(post.published_at)}</time>
           </div>

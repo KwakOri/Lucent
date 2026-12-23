@@ -89,7 +89,13 @@ export default function NewsPage() {
                 </div>
                 <div className="p-6">
                   <div className="flex items-center gap-2 text-xs font-semibold text-[#4a88b9]">
-                    <span>{CONTENT_POST_TYPE_LABELS[post.post_type]}</span>
+                    <span
+                      className={
+                        post.post_type === "NOTICE" ? "text-red-600" : undefined
+                      }
+                    >
+                      {CONTENT_POST_TYPE_LABELS[post.post_type]}
+                    </span>
                     <span>·</span>
                     <span>{formatContentDate(post.published_at)}</span>
                   </div>
