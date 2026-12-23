@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isSafeBackendPath } from './backend-path';
 import { createServerClient } from './supabase';
 
 const PASSTHROUGH_HEADERS = [
@@ -140,6 +141,17 @@ export async function proxyBackendRequest(
         errorCode: 'BACKEND_URL_NOT_CONFIGURED',
       },
       { status: 500 },
+    );
+  }
+
+  if (!isSafeBackendPath(options.path)) {
+    return NextResponse.json(
+      {
+        status: 'error',
+        message: '잘못된 요청 경로입니다',
+        errorCode: 'INVALID_PATH',
+      },
+      { status: 400 },
     );
   }
 
