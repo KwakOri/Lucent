@@ -65,6 +65,13 @@ export const AuthAPI = {
   },
 
   /**
+   * 회원 탈퇴
+   */
+  async withdraw(): Promise<ApiResponse<{ withdrawn: true }>> {
+    return apiClient.post("/api/auth/withdraw", {});
+  },
+
+  /**
    * 이메일 인증 코드 발송 (회원가입용)
    */
   async sendVerification(

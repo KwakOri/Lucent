@@ -158,6 +158,30 @@ export function useLogout() {
 }
 
 /**
+ * 회원 탈퇴 Hook
+ *
+ * 성공하면 로컬 세션을 지우고 캐시를 비운 뒤 홈으로 이동한다.
+ */
+export function useWithdrawAccount() {
+  const queryClient = useQueryClient();
+  const router = useRouter();
+
+  return useMutation({
+    mutationFn: async () => {
+      const result = await AuthAPI.withdraw();
+      return result.data;
+    },
+    onSuccess: async () => {
+      const supabase = createClient();
+      await supabase.auth.signOut({ scope: 'local' });
+      queryClient.clear();
+      router.push('/');
+      router.refresh();
+    },
+  });
+}
+
+/**
  * 이메일 인증 코드 발송 Hook (회원가입용)
  *
  * @example
